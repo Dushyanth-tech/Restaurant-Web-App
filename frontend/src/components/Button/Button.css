@@ -1,0 +1,128 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+    --ink: #17140F;
+    --ivory: #FAF7F1;
+    --brass: #B08D57;
+    --brass-light: #D9C6A0;
+}
+
+/* =========================
+        BUTTON BASE
+========================= */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 4px;
+    cursor: pointer;
+    outline: none;
+
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-size: 13px;
+
+    transition: all .35s ease;
+
+    white-space: nowrap;
+}
+
+/* =========================
+          SIZES
+========================= */
+
+.btn-sm{
+    padding:10px 22px;
+    min-width:140px;
+}
+
+.btn-md{
+    padding:13px 28px;
+    min-width:180px;
+}
+
+.btn-lg{
+    padding:16px 34px;
+    min-width:220px;
+}
+
+/* =========================
+      PRIMARY (Gold)
+========================= */
+
+.btn-primary{
+    background:var(--brass);
+    color:#fff;
+    border:1px solid var(--brass);
+}
+
+.btn-primary:hover{
+    background:#c49b62;
+    border-color:#c49b62;
+
+    transform:translateY(-3px);
+
+    box-shadow:0 12px 28px rgba(176,141,87,.35);
+}
+
+/* =========================
+      OUTLINE
+========================= */
+
+.btn-outline{
+    background:transparent;
+    color:var(--ivory);
+    border:1px solid rgba(255,255,255,.55);
+}
+
+.btn-outline:hover{
+    background:rgba(255,255,255,.08);
+    border-color:#fff;
+}
+
+/* =========================
+      DARK
+========================= */
+
+.btn-dark{
+    background:var(--ink);
+    color:var(--ivory);
+    border:1px solid var(--ink);
+}
+
+.btn-dark:hover{
+    background:#000;
+}
+
+/* =========================
+      LIGHT
+========================= */
+
+.btn-light{
+    background:var(--ivory);
+    color:var(--ink);
+    border:1px solid var(--ivory);
+}
+
+.btn-light:hover{
+    background:var(--brass);
+    border-color:var(--brass);
+}
+
+/* =========================
+      MOBILE
+========================= */
+
+@media(max-width:768px){
+
+    .btn-sm,
+    .btn-md,
+    .btn-lg{
+        width:100%;
+    }
+
+}

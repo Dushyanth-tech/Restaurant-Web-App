@@ -1,0 +1,383 @@
+/* ==========================
+        OVERLAY
+========================== */
+
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(23, 20, 15, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: auth-fade 0.35s ease;
+}
+
+.auth-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 40%,
+    rgba(176, 141, 87, 0.22),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+@keyframes auth-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ==========================
+        MODAL CARD
+========================== */
+
+.auth-modal {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fffdf9;
+  border: 1px solid rgba(176, 141, 87, 0.28);
+  border-radius: 20px;
+  padding: 46px 40px 36px;
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(176, 141, 87, 0.08),
+    0 0 60px rgba(176, 141, 87, 0.12);
+  font-family: "Inter", sans-serif;
+  box-sizing: border-box;
+  animation: auth-rise 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.auth-modal * {
+  box-sizing: border-box;
+}
+
+/* Shimmering brass hairline across the top, echoing a
+   foil-stamped invitation card */
+.auth-modal::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--brass-light) 25%,
+    var(--brass) 50%,
+    var(--brass-light) 75%,
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: auth-shimmer 3.5s ease-in-out infinite;
+}
+
+@keyframes auth-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.auth-modal::-webkit-scrollbar {
+  width: 5px;
+}
+
+.auth-modal::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.auth-modal::-webkit-scrollbar-thumb {
+  background: rgba(176, 141, 87, 0.35);
+  border-radius: 10px;
+}
+
+@keyframes auth-rise {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.auth-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(176, 141, 87, 0.3);
+  background: transparent;
+  color: var(--stone);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.auth-close:hover {
+  background: var(--ink);
+  color: var(--ivory);
+  border-color: var(--ink);
+}
+
+/* ==========================
+        HEADER
+========================== */
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.auth-mark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--brass);
+  color: var(--brass);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+/* Slow-rotating dashed ring — a quiet "alive" detail
+   rather than a static badge */
+.auth-mark::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1px dashed rgba(176, 141, 87, 0.4);
+  animation: auth-rotate 18s linear infinite;
+}
+
+@keyframes auth-rotate {
+  to { transform: rotate(360deg); }
+}
+
+.auth-header h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(26px, 5vw, 32px);
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+
+.auth-header p {
+  color: var(--stone);
+  font-size: 13.5px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ==========================
+        TABS
+        Sliding brass underline instead of a boxy toggle.
+========================== */
+
+.auth-tabs {
+  position: relative;
+  display: flex;
+  border-bottom: 1px solid rgba(176, 141, 87, 0.2);
+  margin-bottom: 28px;
+}
+
+.auth-tabs button {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 10px 0 14px;
+  font-family: "Inter", sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--stone);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.auth-tabs button.active {
+  color: var(--ink);
+}
+
+.tab-indicator {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 50%;
+  height: 2px;
+  background: var(--brass);
+  transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.tab-indicator.right {
+  transform: translateX(100%);
+}
+
+/* ==========================
+        FORM
+        Field labels are now handled inside Input.jsx /
+        Phone.jsx (.input-label / .phone-label) — this
+        file no longer styles labels or raw <input>
+        elements directly.
+========================== */
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field {
+  width: 100%;
+  animation: auth-field-in 0.45s ease backwards;
+}
+
+.field:nth-child(1) { animation-delay: 0.05s; }
+.field:nth-child(2) { animation-delay: 0.1s; }
+.field:nth-child(3) { animation-delay: 0.15s; }
+.field:nth-child(4) { animation-delay: 0.2s; }
+.field:nth-child(5) { animation-delay: 0.25s; }
+
+@keyframes auth-field-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+.auth-forgot {
+  align-self: flex-end;
+  font-size: 12.5px;
+  color: var(--stone);
+  text-decoration: none;
+  margin-top: -8px;
+  transition: color 0.25s ease;
+}
+
+.auth-forgot:hover {
+  color: var(--brass);
+}
+
+.auth-submit {
+  margin-top: 6px;
+  padding: 14px;
+  background: var(--ink);
+  color: var(--ivory);
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  font-family: "Inter", sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.auth-submit:hover {
+  background: var(--brass);
+  border-color: var(--brass);
+}
+
+.auth-submit:active {
+  transform: scale(0.98);
+}
+
+/* ==========================
+        DIVIDER
+========================== */
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 26px 0 18px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(111, 103, 93, 0.2);
+}
+
+.auth-divider span {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8b8378;
+  white-space: nowrap;
+}
+
+/* ==========================
+        GOOGLE BUTTON
+========================== */
+
+.auth-google {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid rgba(111, 103, 93, 0.25);
+  border-radius: 6px;
+  font-family: "Inter", sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.auth-google:hover {
+  border-color: var(--brass);
+  box-shadow: 0 4px 16px rgba(176, 141, 87, 0.15);
+}
+
+/* ==========================
+        SWITCH MODE
+========================== */
+
+.auth-switch {
+  text-align: center;
+  font-size: 13px;
+  color: var(--stone);
+  margin: 22px 0 0;
+}
+
+.auth-switch button {
+  background: none;
+  border: none;
+  color: var(--brass);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 0 0 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================
+        SMALL SCREENS
+========================== */
+
+@media (max-width: 480px) {
+  .auth-modal {
+    padding: 36px 24px 28px;
+    border-radius: 16px;
+  }
+}

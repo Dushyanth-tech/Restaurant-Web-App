@@ -1,0 +1,133 @@
+/* ==========================
+        CONTAINER
+========================== */
+
+.phone-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  font-family: "Inter", sans-serif;
+}
+
+/* ==========================
+        LABEL
+========================== */
+
+.phone-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--stone, #6f675d);
+}
+
+/* ==========================
+        PHONE INPUT BOX
+        .PhoneInput is the library's own wrapper class —
+        styled here to match .input-box from Input.css.
+========================== */
+
+.PhoneInput {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fffdf9;
+  border: 1px solid rgba(111, 103, 93, 0.25);
+  border-radius: 8px;
+  padding: 0 14px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.PhoneInput--focus {
+  border-color: var(--brass, #b08d57);
+  box-shadow: 0 0 0 3px rgba(176, 141, 87, 0.12);
+}
+
+/* ==========================
+        COUNTRY SELECT
+========================== */
+
+.PhoneInputCountry {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding-right: 10px;
+  border-right: 1px solid rgba(111, 103, 93, 0.2);
+  margin-right: 2px;
+}
+
+.PhoneInputCountryIcon {
+  width: 22px;
+  height: 16px;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(111, 103, 93, 0.15);
+}
+
+.PhoneInputCountryIcon--border {
+  background: transparent;
+  box-shadow: 0 0 0 1px rgba(111, 103, 93, 0.15);
+}
+
+.PhoneInputCountrySelectArrow {
+  width: 6px;
+  height: 6px;
+  margin-left: 2px;
+  border-color: var(--stone, #6f675d);
+  opacity: 0.7;
+}
+
+.PhoneInput:focus-within .PhoneInputCountrySelectArrow {
+  color: var(--brass, #b08d57);
+  opacity: 1;
+}
+
+/* ==========================
+        NUMBER FIELD
+========================== */
+
+.PhoneInputInput {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 13px 0;
+  font-family: "Inter", sans-serif;
+  font-size: 14.5px;
+  color: var(--ink, #17140f);
+}
+
+.PhoneInputInput::placeholder {
+  color: #a39c8f;
+  font-weight: 400;
+}
+
+/* ==========================
+        FOCUS STATE
+        The library doesn't add a focus class to
+        .PhoneInput itself, so :focus-within on the
+        wrapper catches focus from the inner <input>.
+========================== */
+
+.PhoneInput:focus-within {
+  border-color: var(--brass, #b08d57);
+  box-shadow: 0 0 0 3px rgba(176, 141, 87, 0.12);
+}
+
+/* ==========================
+        DISABLED STATE
+========================== */
+
+.PhoneInput:has(.PhoneInputInput:disabled) {
+  background: rgba(111, 103, 93, 0.05);
+  border-color: rgba(111, 103, 93, 0.15);
+  cursor: not-allowed;
+}
+
+.PhoneInputInput:disabled {
+  cursor: not-allowed;
+  color: #a39c8f;
+}

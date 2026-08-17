@@ -1,0 +1,138 @@
+.testimonials {
+  --gold: #c9a24b;
+  --ivory: #f3ede0;
+  --ivory-dim: #6b6558;
+  --bg: #f9f6ef;
+
+  background: var(--bg);
+  padding: 96px 24px;
+  text-align: center;
+}
+
+.testimonials-inner {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.testimonials-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.testimonials-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  color: #1e1b17;
+  margin: 0 0 48px;
+}
+
+.testimonials-card {
+  animation: fade-in 0.4s ease;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.testimonials-stars {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  color: var(--gold);
+  margin-bottom: 24px;
+}
+
+.testimonials-star {
+  fill: var(--gold);
+}
+
+.testimonials-quote {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.4rem;
+  line-height: 1.6;
+  color: #2a2620;
+  margin: 0 0 28px;
+}
+
+.testimonials-name {
+  margin: 0;
+  font-weight: 600;
+  color: #2a2620;
+  font-size: 0.95rem;
+}
+
+.testimonials-context {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--ivory-dim);
+  letter-spacing: 0.03em;
+}
+
+.testimonials-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 44px;
+}
+
+.testimonials-nav {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.testimonials-nav:hover {
+  background: var(--gold);
+  color: #fff;
+}
+
+.testimonials-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.testimonials-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: #ddd3bd;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.testimonials-dot.active {
+  background: var(--gold);
+  transform: scale(1.25);
+}
+
+@media (max-width: 560px) {
+  .testimonials {
+    padding: 64px 20px;
+  }
+
+  .testimonials-quote {
+    font-size: 1.15rem;
+  }
+}

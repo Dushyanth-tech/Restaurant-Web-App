@@ -1,0 +1,278 @@
+
+.hero {
+    --ink: #17140F;
+    --ivory: #FAF7F1;
+    --brass: #B08D57;
+    --brass-light: #D9C6A0;
+    --stone: #8B8378;
+
+    /* Change this if your navbar height changes */
+    --header-height: 110px;
+
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+
+    padding-top: var(--header-height);
+
+    font-family: "Inter", sans-serif;
+}
+
+/* ==========================
+      BACKGROUND IMAGE
+========================== */
+
+.hero-image-container {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-image-container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.72) 0%,
+            rgba(0, 0, 0, 0.58) 40%,
+            rgba(0, 0, 0, 0.42) 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.35) 0%,
+            rgba(0, 0, 0, 0.15) 45%,
+            rgba(0, 0, 0, 0.55) 100%
+        );
+
+    z-index: 1;
+
+    /* IMPORTANT */
+    pointer-events: none;
+}
+
+/* ==========================
+      CONTENT
+========================== */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 1280px;
+
+    margin: auto;
+    padding: 0 6vw;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+
+    width: fit-content;
+
+    margin-bottom: 22px;
+
+    color: var(--brass-light);
+
+    font-size: 13px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+}
+
+.hero-eyebrow::before {
+    content: "";
+    width: 34px;
+    height: 1px;
+    background: var(--brass-light);
+}
+
+.hero-title {
+    max-width: 650px;
+
+    margin: 0 0 24px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 600;
+
+    font-size: clamp(3rem, 6vw, 5.4rem);
+
+    line-height: 1.08;
+
+    color: var(--ivory);
+}
+
+.hero-subtitle {
+    max-width: 560px;
+
+    margin-bottom: 32px;
+
+    color: rgba(255,255,255,.82);
+
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 42px;
+
+    color: var(--brass-light);
+
+    font-size: 14px;
+}
+
+.hero-meta svg {
+    font-size: 17px;
+}
+/* ==========================
+      ACTIONS
+========================== */
+
+.hero-actions {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+.hero-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 15px 30px;
+
+    border: none;
+
+    background: var(--ivory);
+    color: var(--ink);
+
+    cursor: pointer;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    letter-spacing: .08em;
+    text-transform: uppercase;
+
+    transition: .35s;
+}
+
+.hero-btn-primary:hover {
+    background: var(--brass);
+    transform: translateY(-2px);
+}
+
+.hero-btn-primary svg {
+    transition: .3s;
+}
+
+.hero-btn-primary:hover svg {
+    transform: translateX(5px);
+}
+
+.hero-btn-ghost {
+    padding: 15px 30px;
+
+    background: transparent;
+
+    border: 1px solid rgba(255,255,255,.45);
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    letter-spacing: .08em;
+    text-transform: uppercase;
+
+    transition: .35s;
+}
+
+.hero-btn-ghost:hover {
+    background: rgba(255,255,255,.08);
+    border-color: white;
+}
+.hero-scroll-cue {
+    position: absolute;
+
+    left: 6vw;
+    bottom: 40px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: rgba(255,255,255,.75);
+
+    z-index: 2;
+}
+
+.hero-scroll-line {
+    width: 34px;
+    height: 1px;
+    background: var(--brass-light);
+}
+
+.hero-scroll-label {
+    font-size: 11px;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+}
+
+@media (max-width:900px){
+
+    .hero{
+        --header-height:80px;
+    }
+
+    .hero-content{
+        padding:0 24px;
+    }
+
+    .hero-title{
+        font-size:clamp(2.5rem,10vw,4rem);
+    }
+
+    .hero-subtitle{
+        font-size:15px;
+    }
+
+    .hero-actions{
+        flex-direction:column;
+        width:100%;
+    }
+
+    .hero-btn-primary,
+    .hero-btn-ghost{
+        width:100%;
+        justify-content:center;
+    }
+
+    .hero-scroll-cue{
+        display:none;
+    }
+
+}

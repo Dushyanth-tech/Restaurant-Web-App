@@ -1,0 +1,136 @@
+.chef-special {
+  --gold: #c9a24b;
+  --charcoal: #14120f;
+  --charcoal-soft: #1e1b17;
+  --ivory: #f3ede0;
+  --ivory-dim: #cdc4b1;
+
+  background: var(--charcoal);
+  color: var(--ivory);
+  padding: 96px 24px;
+}
+
+.chef-special-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.chef-special-media {
+  position: relative;
+}
+
+.chef-special-media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+}
+
+.chef-special-media-frame {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: -20px;
+  bottom: -20px;
+  border: 1px solid var(--gold);
+  z-index: -1;
+  opacity: 0.6;
+}
+
+.chef-special-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+
+.chef-special-title {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 22px;
+  color: var(--ivory);
+}
+
+.chef-special-desc {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--ivory-dim);
+  max-width: 46ch;
+  margin: 0 0 36px;
+}
+
+.chef-special-signature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.chef-special-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.chef-special-chef-name {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ivory);
+  font-weight: 600;
+}
+
+.chef-special-chef-title {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ivory-dim);
+  letter-spacing: 0.03em;
+}
+
+.chef-special-cta {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 14px 30px;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.chef-special-cta:hover {
+  background: var(--gold);
+  color: var(--charcoal);
+}
+
+@media (max-width: 860px) {
+  .chef-special-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .chef-special {
+    padding: 64px 20px;
+  }
+
+  .chef-special-media-frame {
+    display: none;
+  }
+}
