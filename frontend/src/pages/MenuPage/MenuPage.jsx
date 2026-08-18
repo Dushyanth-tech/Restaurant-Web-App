@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import FoodCard from "../../components/FoodCard/FoodCard.jsx";
-import menuData from "../../data/menuData.js";
+import menuData from "../../data/MenuData.js";
 import SearchBar from "../../components/Input/SearchBar/SearchBar.jsx";
 import "./MenuPage.css";
 
