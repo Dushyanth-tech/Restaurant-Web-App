@@ -3,7 +3,7 @@ import Home from "./pages/Home/Home";
 import About from "./pages/About/About";
 import GalleryPage from "./pages/GalleryPage/GalleryPage";
 import MenuPage from "./pages/MenuPage/MenuPage";
-import RoomsPage from "./pages/Roomspage/Roomspage";
+import RoomsPage from "./pages/Roomspage/RoomsPage";
 import ScrollToHash from "./components/Scrolltohash/Scrolltohash";
 
 function App() {
